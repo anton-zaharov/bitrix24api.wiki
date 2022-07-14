@@ -14,9 +14,11 @@
 Выполняем с консоли artisan комманду
 `php artisan bitrix:migrate crm.contact`
 
-Результатом станет файл /database/migrations/<метка_времени>_create_crm_contact.php
+Результатом станет файл /database/migrations/<метка_времени>_create_crm_contact.php, документация - [здесь](https://laravel.com/docs/8.x/migrations).
 
 Файл можно отредактировать, убрав поля, которые не нужны для решения поставленной задачи.
+
+2. Создание сидера.
 
 Помимо миграции нужен seeder - код, заполняющий локальную таблицу данными из CRM. В соответствии с правилами Lumen\Laravel создадим файл TableContacts.php в нужном месте:
 ```
