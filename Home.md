@@ -22,7 +22,7 @@ RewriteRule . /index.php [L]
 # END WordPress 
 ```
 
-Lumen, очень удобен к подселению, не требует правки .htaccess (при действующих по умолчанию настройках, об этом чуть позже), все решается корректировкой своих путей в файле загрузки. Единственное требование - сайт должен работать на php8 и выше.
+Lumen, очень удобен к подселению, не требует правки .htaccess (при действующих по умолчанию настройках, об этом чуть позже), все решается редактированием одной строки - пути к файлу приложения. Единственное требование - сайт должен работать на php8 и выше.
 
 Ниже представлен способ установить Lumen в подкаталог работающего на wordpress сайта.
 Но сначала немного подготовки. Вряд ли у хостера глобально установлен composer, проверим
@@ -81,14 +81,13 @@ nano index2.php
 $app = require __DIR__.'/lumen/bootstrap/app.php'; // редактируем здесь
 
 ```
-Все! 
-Но есть детали: запросы к нашему Lumen должны иметь вид https://site.ru/index2.php/foo/bar
+Все! Запросы к нашему Lumen должны иметь вид https://site.ru/index2.php/foo/bar
 
 При дефолтном значении параметра AcceptPathInfo Апач будет направлять запросы в физически существующий index2.php, собирая хвост /foo/bar в PATH_INFO.
-Процитирую здесь документацию апача:> 
-This directive controls whether requests that contain trailing pathname information that follows an actual filename (or non-existent file in an existing directory) will be accepted or rejected. The trailing pathname information can be made available to scripts in the PATH_INFO environment variable.
+Процитирую здесь документацию апача: 
+> This directive controls whether requests that contain trailing pathname information that follows an actual filename (or non-existent file in an existing directory) will be accepted or rejected. The trailing pathname information can be made available to scripts in the PATH_INFO environment variable.
 
-For example, assume the location /test/ points to a directory that contains only the single file here.html. Then requests for /test/here.html/more and /test/nothere.html/more both collect /more as PATH_INFO.
+> For example, assume the location /test/ points to a directory that contains only the single file here.html. Then requests for /test/here.html/more and /test/nothere.html/more both collect /more as PATH_INFO.
 
 ## Репликация таблиц из Битрикс24 в локальную базу данных.
 
