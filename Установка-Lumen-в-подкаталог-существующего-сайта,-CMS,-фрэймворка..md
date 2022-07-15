@@ -85,3 +85,4 @@ $app = require __DIR__.'/lumen/bootstrap/app.php'; // редактируем з�
 
 > For example, assume the location /test/ points to a directory that contains only the single file here.html. Then requests for /test/here.html/more and /test/nothere.html/more both collect /more as PATH_INFO.
 
+Да, нам всегда придется явно писать точку входа /index2.php но для апи или служебных утилит это не принципиально.
