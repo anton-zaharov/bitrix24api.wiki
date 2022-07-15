@@ -57,6 +57,39 @@ Zend Engine v4.0.15, Copyright (c) Zend Technologies
 ```
 Ок, теперь у нас есть composer и php8, можно устанавливать Lumen в подкаталог lumen.
 
+```
+php composer.phar create-project laravel/lumen lumen
+
+# создаем копированием вторую точку входа для запросов в адрес lumen
+cp lumen/public/index.php index2.php
+
+# и редактируем в нем путь к файлу приложения app.php
+
+nano index2.php
+
+/*
+|--------------------------------------------------------------------------
+| Create The Application
+|--------------------------------------------------------------------------
+|
+| First we need to get an application instance. This creates an instance
+| of the application / container and bootstraps the application so it
+| is ready to receive HTTP / Console requests from the environment.
+|
+*/
+
+$app = require __DIR__.'/lumen/bootstrap/app.php'; // редактируем здесь
+
+```
+Все! 
+Но есть детали: запросы к нашему Lumen должны иметь вид https://site.ru/index2.php/foo/bar
+
+При дефолтном значении параметра AcceptPathInfo Апач будет направлять запросы в физически существующий index2.php, собирая хвост /foo/bar в PATH_INFO.
+Процитирую здесь документацию апача:> 
+This directive controls whether requests that contain trailing pathname information that follows an actual filename (or non-existent file in an existing directory) will be accepted or rejected. The trailing pathname information can be made available to scripts in the PATH_INFO environment variable.
+
+For example, assume the location /test/ points to a directory that contains only the single file here.html. Then requests for /test/here.html/more and /test/nothere.html/more both collect /more as PATH_INFO.
+
 ## Репликация таблиц из Битрикс24 в локальную базу данных.
 
 Наиболее частой задачей, уже решенной в самой Битрикс224, но постоянно требующей улучшений и учета своих особенностей, является устранение дублей лидов, контактов, компаний.
