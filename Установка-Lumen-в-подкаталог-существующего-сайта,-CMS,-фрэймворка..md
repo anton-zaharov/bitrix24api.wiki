@@ -40,7 +40,7 @@ Zend Engine v2.4.0, Copyright (c) 1998-2013 Zend Technologies
 ```
 # хостер подсказал путь к php /opt/alt/php80/usr/bin/php
 
-echo "alias "php=\"/opt/alt/php80/usr/bin/php\"" >> ~/.profile
+echo "alias php=\"/opt/alt/php80/usr/bin/php\"" >> ~/.profile
 
 #сразу выполняем команду, чтобы не перезаходить в терминал
 source ~/.profile
