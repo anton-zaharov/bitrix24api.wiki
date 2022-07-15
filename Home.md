@@ -25,6 +25,37 @@ RewriteRule . /index.php [L]
 Lumen, очень удобен к подселению, не требует правки .htaccess (при действующих по умолчанию настройках, об этом чуть позже), все решается корректировкой своих путей в файле загрузки. Единственное требование - сайт должен работать на php8 и выше.
 
 Ниже представлен способ установить Lumen в подкаталог работающего на wordpress сайта.
+Но сначала немного подготовки. Вряд ли у хостера глобально установлен composer, проверим
+```
+composer -v
+```
+если композера нет, установим его локально, в корневой каталог, согласно инструкции с официального сайта [Command-line installation](https://getcomposer.org/download/).
+Далее, проверим версию php в cli
+
+```
+php -v
+PHP 5.4.16 (cli) (built: Apr 14 2020 10:39:35)
+Copyright (c) 1997-2013 The PHP Group
+Zend Engine v2.4.0, Copyright (c) 1998-2013 Zend Technologies
+    with the ionCube PHP Loader + ionCube24 v11.0.1, Copyright (c) 2002-2022, by ionCube Ltd.
+```
+В cli нам тоже нужен php8 поэтому спрашиваем у провайдера (или ищем сами по стандартным путям) где лежит php8.
+Настраиваем alias, лучше положить команду в ~/.profile, чтобы при открытии сессии сразу видеть нужную версию
+
+```
+# хостер подсказал путь к php /opt/alt/php80/usr/bin/php
+
+echo "alias "php=\"/opt/alt/php80/usr/bin/php\"" >> ~/.profile
+
+#сразу выполняем команду, чтобы не перезаходить в терминал
+source ~/.profile
+
+php -v
+PHP 8.0.15 (cli) (built: Jan 19 2022 06:07:43) ( NTS )
+Copyright (c) The PHP Group
+Zend Engine v4.0.15, Copyright (c) Zend Technologies
+```
+Ок, теперь у нас есть composer и php8, можно устанавливать Lumen в подкаталог lumen.
 
 ## Репликация таблиц из Битрикс24 в локальную базу данных.
 
