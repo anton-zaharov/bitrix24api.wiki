@@ -58,6 +58,7 @@ Zend Engine v4.0.15, Copyright (c) Zend Technologies
 Ок, теперь у нас есть composer и php8, можно устанавливать Lumen в подкаталог lumen.
 
 ```
+# мы находимся в корне сайта
 php composer.phar create-project laravel/lumen lumen
 
 # создаем копированием вторую точку входа для запросов в адрес lumen
