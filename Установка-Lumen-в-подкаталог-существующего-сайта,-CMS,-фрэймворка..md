@@ -77,7 +77,7 @@ nano index2.php
 $app = require __DIR__.'/lumen/bootstrap/app.php'; // редактируем здесь
 
 ```
-Все! Запросы к нашему Lumen должны иметь вид https://site.ru/index2.php/foo/bar
+Все! Запросы к нашему Lumen должны иметь вид <наш_сайт.ru>/index2.php/foo/bar
 
 При дефолтном значении параметра AcceptPathInfo Апач будет направлять запросы в физически существующий index2.php, собирая хвост /foo/bar в PATH_INFO.
 Процитирую здесь документацию апача: 
